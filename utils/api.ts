@@ -40,4 +40,12 @@ export const api = {
     if (!response.ok) throw new Error("Failed to fetch inquiry");
     return response.json();
   },
+
+  async resetDatabase() {
+    const response = await fetch(`${API_BASE_URL}/inquiries/reset/all`, {
+      method: "DELETE",
+    });
+    if (!response.ok) throw new Error("Failed to reset database");
+    return response.json();
+  },
 };
